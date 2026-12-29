@@ -1,16 +1,91 @@
 ---
+import "../styles/global.css";
+
+const titulo = "Portal de administración";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titulo}</title>
+</head>
+
+<body>
+
+    <!-- Cabecera -->
+    <header>
+        <h1>{titulo}</h1>
+        <p>Sistema de acceso</p>
+    </header>
+
+    <main>
+
+        <!-- Formulario de login -->
+        <section id="login-section">
+
+            <h2>Inicio de sesión</h2>
+
+            <form id="login-form">
+
+                <label for="password">
+                    Contraseña de administrador
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Introduce tu contraseña"
+                    autocomplete="current-password"
+                    required
+                />
+
+                <button type="submit" id="login-btn">
+                    Iniciar sesión
+                </button>
+
+                <p id="mensaje" role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Panel de bienvenida -->
+        <section id="welcome-panel" class="bloqueado" inert>
+
+            <span id="icono">🔒</span>
+
+            <h2>¡Bienvenido, administrador!</h2>
+
+            <p id="estado-panel">
+                Panel de bienvenida bloqueado.
+            </p>
+
+            <button id="acceso-btn" type="button" disabled>
+                Acceder al contenido
+            </button>
+
+        </section>
+
+        <!-- Botón de cerrar sesión -->
+        <button id="logout-btn" type="button" hidden>
+            Cerrar sesión
+        </button>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 - Portal de administración</p>
+    </footer>
+
+	<script>
+    	import "../scripts/login.js";
+	</script>
+
+</body>
+
 </html>
